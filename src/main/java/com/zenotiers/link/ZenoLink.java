@@ -138,7 +138,7 @@ public class ZenoLink extends JavaPlugin implements CommandExecutor, TabComplete
                     finalMessage = "Linking is misconfigured. Tell an admin.";
                 } else {
                     JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
-                    success = json.has("success") && json.get("success").getAsBoolean();
+                    success = json.has("ok") && json.get("ok").getAsBoolean();
                     finalMessage = json.has("message") ? json.get("message").getAsString() : "Unknown response.";
                 }
             } catch (InterruptedException e) {
