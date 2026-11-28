@@ -1,0 +1,49 @@
+# ---------------- Linking (unchanged) ----------------
+# Public URL of your bot's web server. It must end with /api/link
+api-url: "http://YOUR-BOT-HOST:PORT/api/link"
+
+# Must be exactly the same as LINK_SECRET in the bot's .env. Keep it private.
+secret: "change-me"
+
+# Only let players link on an online-mode server.
+require-online-mode: true
+
+# Seconds a player must wait between /link attempts.
+cooldown-seconds: 5
+
+# ---------------- Tier tagger (new) ----------------
+# Same web server as above, endpoint that returns a player's tiers.
+# Called as GET <tiers-url>?uuid=<uuid> with the X-Link-Secret header.
+tiers-url: "http://YOUR-BOT-HOST:PORT/api/tiers"
+
+# How often tiers are re-fetched for online players (min 30).
+tier-refresh-seconds: 300
+
+# MiniMessage template. {icon} {color} {tier} are filled in per player.
+tag-format: "{icon}{color}{tier}<reset> "
+
+# Colors by tier prefix (first two letters of the tier). "default" is the fallback.
+tier-colors:
+  HT: "<gold>"
+  LT: "<yellow>"
+  default: "<white>"
+
+# One entry per TIERED gamemode. The id must match the gamemode key the bot returns.
+# Any kit/mode that isn't listed here (or in a "kits" list) gets no tag, so extra
+# kits that aren't on the tier list are simply ignored.
+#  kits:   other kit names that count as this gamemode (e.g. a kit called "sword2").
+#  icon:   MiniMessage. Use your resource-pack glyph here, e.g.
+#          "<font:zeno:icons>\uE001</font>" (Discord emoji names like :swordpvplogo:
+#          don't exist in Minecraft, it needs a font glyph or plain text like "[Sword] ").
+#  worlds: worlds where this mode is active. Anyone in one of these worlds gets that mode.
+#          Leave empty and set the mode with /zenolink mode <player> <mode> instead
+#          (from Skript / your pvp plugin when a match starts).
+gamemodes:
+  sword:
+    icon: "[Sword] "
+    kits: []
+    worlds: []
+  crystal:
+    icon: "[Crystal] "
+    kits: []
+    worlds: []
